@@ -1,0 +1,52 @@
+# ============================================================
+# Plagiarism Detector — Default Configuration
+# ============================================================
+# Copy this file and edit for your use-case.
+# Pass a custom config via DetectorConfig(**your_overrides).
+# ============================================================
+
+detector:
+  # --- Verdict thresholds (0.0 – 1.0) ---
+  high_similarity_threshold: 0.80     # >= this → HIGH_SIMILARITY
+  medium_similarity_threshold: 0.50   # >= this → MEDIUM_SIMILARITY
+  low_similarity_threshold: 0.25      # >= this → LOW_SIMILARITY
+
+  # --- MinHash fingerprinting ---
+  shingle_size: 5           # words per shingle (4–7 recommended)
+  minhash_num_perm: 256     # permutations; more = less error, more RAM
+                            # std_error ≈ 1/sqrt(num_perm)
+
+  # --- Match localization ---
+  min_match_length: 8       # minimum consecutive words to flag as a match
+  overlap_window: 50        # context words shown around each match
+
+  # --- Score weights (must sum to 1.0) ---
+  weight_fingerprint: 0.40
+  weight_semantic: 0.35
+  weight_ngram: 0.25
+
+  # --- Feature toggles ---
+  enable_semantic: true
+  enable_paraphrase_detection: false  # requires sentence-transformers
+  enable_citation_check: true
+
+api:
+  host: "127.0.0.1"
+  port: 8000
+  reload: false             # set true in development
+
+corpus:
+  default_dir: "data/corpus"
+  supported_extensions:
+    - ".txt"
+    - ".md"
+    - ".rst"
+    - ".tex"
+    - ".html"
+
+reports:
+  output_dir: "reports"
+  default_formats:
+    - "text"     # always printed to console
+    # - "json"   # uncomment to auto-save JSON
+    # - "html"   # uncomment to auto-save HTML
